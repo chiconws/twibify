@@ -40,7 +40,7 @@ unsquashfs -d rootfs rootfs.squashfs
 | `webroot_ro/iot.html` | `src/iot.html` |
 | `webroot_ro/pages/tr069.js` | `src/tr069-chunk.js` |
 | `etc_ro/init.d/rcS` | anexar `src/rcS.twibify` |
-| `webroot_ro/default.cfg` | `cwmpd.en=0`, `sys.itbupgrade.enable=0` + URL vazia, `sys.schedulereboot.enable=0`, `sched.reboot.enable=0` |
+| `webroot_ro/default.cfg` | `cwmpd.en=0`, `sys.itbupgrade.enable=0` + URL vazia, `sys.schedulereboot.enable=0`, `sched.reboot.enable=0`, faixa DHCP `host` ampla (`dhcps.list1` e `dhcps.apmode.list1` = `.31`-`.254`) |
 | `webroot_ro/pages/app.js` | menu/rota `tr069` → `iot` |
 | `webroot_ro/index.html`, `login.html` | rodapé com versão/link/status |
 | `etc_ro/passwd`, `etc_ro/shadow` | hash `$1$` do root `chiconws`, home `/var/root` |

@@ -17,10 +17,7 @@ if [ ! -f /etc/dropbear/dropbear_ed25519_host_key ]; then
     dropbearkey -t ed25519 -f /etc/dropbear/dropbear_ed25519_host_key >/dev/null 2>&1
 fi
 chmod 600 /etc/dropbear/dropbear_ed25519_host_key 2>/dev/null
-ssh_en=$(cfm Get ssh.enabled 2>/dev/null | grep -v -i failed)
-if [ "$ssh_en" = "1" ]; then
-    dropbear -p 22 -b /etc_ro/issue -P /var/run/dropbear.pid >/dev/null 2>&1 &
-fi
+# o dropbear e' iniciado no loop abaixo: aqui o cfmd ainda nao subiu (monitor &)
 
 apply_ssh() {
     pw=$(cfm Get ssh.pwd 2>/dev/null | grep -v -i failed)
@@ -35,6 +32,18 @@ apply_ssh() {
         echo "$key" > /var/root/.ssh/authorized_keys
         chmod 700 /var/root/.ssh
         chmod 600 /var/root/.ssh/authorized_keys
+    fi
+}
+
+# liga/desliga o dropbear conforme ssh.enabled (so confia no cfm depois que o cfmd sobe)
+ssh_sync() {
+    en=$(cfm Get ssh.enabled 2>/dev/null | grep -v -i failed)
+    if [ "$en" = "1" ]; then
+        # nao usar kill -0 "$(cat pid)": no busybox, kill -0 "" da sucesso
+        grep -q dropbear /proc/[0-9]*/comm 2>/dev/null ||
+            dropbear -p 22 -b /etc_ro/issue -P /var/run/dropbear.pid >/dev/null 2>&1
+    elif [ "$en" = "0" ]; then
+        killall dropbear 2>/dev/null
     fi
 }
 
@@ -60,12 +69,13 @@ done
 (
 sleep 30
 apply_ssh
+ssh_sync
 /usr/sbin/iot-clients apply >/dev/null 2>&1
 while true; do
     sleep 30
     apply_ssh
     /usr/sbin/iot-clients apply >/dev/null 2>&1
-    [ "$(cfm Get ssh.enabled 2>/dev/null | grep -v -i failed)" = "1" ] || killall dropbear 2>/dev/null
+    ssh_sync
     grep -q iotweb /proc/[0-9]*/comm 2>/dev/null || /usr/sbin/iotweb >/dev/null 2>&1 &
 done
 ) >/dev/null 2>&1 &

@@ -48,6 +48,7 @@ apply() {
     if ! iptables -S FORWARD 2>/dev/null | grep -q "j $CHAIN"; then
         iptables -I FORWARD 1 -i br0 -j "$CHAIN" 2>/dev/null
     fi
+    set -- $(macs); echo $# > /tmp/iot.count   # lido pelo /api/status
 }
 
 add() {
