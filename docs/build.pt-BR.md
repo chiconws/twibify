@@ -85,6 +85,6 @@ python3 tools/tftp_put.py 192.168.1.6 payload.bin
 
 - Mantenha o **kernel** da imagem oficial — só o rootfs muda.
 - A imagem tem que caber na região kernel+rootfs (7.569.408 B em `0x30000–0x7C0000`); o
-  Twibify 1.0 usa 6.796.308 B.
+  Twibify 1.0.1 ocupa 6.251.604 B.
 - Se o squashfs crescer, remova pacotes não usados do rootfs original antes de
   reempacotar.

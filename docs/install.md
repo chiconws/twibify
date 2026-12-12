@@ -27,7 +27,7 @@ password stay as they are. Keep a copy of `twibi_fast_1.1.11.bin` (official) for
 4. Strip the 64-byte header and send:
 
 ```sh
-python3 -c "d=open('twibify-v1.0.bin','rb').read(); open('payload.bin','wb').write(d[0x40:])"
+python3 -c "d=open('twibify-v1.0.1.bin','rb').read(); open('payload.bin','wb').write(d[0x40:])"
 python3 tools/tftp_put.py 192.168.1.6 payload.bin --name payload.bin
 ```
 

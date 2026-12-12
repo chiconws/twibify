@@ -70,12 +70,12 @@ tema escuro):
 
 ## Instalação
 
-A imagem é [`firmware/twibify-v1.0.bin`](firmware/twibify-v1.0.bin) (formato uImage,
+A imagem é [`firmware/twibify-v1.0.1.bin`](firmware/twibify-v1.0.1.bin) (formato uImage,
 6.251.604 bytes). O bootloader aceita a imagem **sem os 64 bytes do cabeçalho**, então
 remova e envie por TFTP no disaster mode:
 
 ```sh
-python3 -c "d=open('twibify-v1.0.bin','rb').read(); open('payload.bin','wb').write(d[0x40:])"
+python3 -c "d=open('twibify-v1.0.1.bin','rb').read(); open('payload.bin','wb').write(d[0x40:])"
 
 # aparelho em disaster mode, PC em 192.168.1.0/24:
 python3 tools/tftp_put.py 192.168.1.6 payload.bin --name payload.bin
@@ -107,7 +107,7 @@ Passo a passo: [`docs/install.pt-BR.md`](docs/install.pt-BR.md).
 
 ```
 docs/        instalação, recursos, arquitetura e build
-firmware/    twibify-v1.0.bin + instruções
+firmware/    twibify-v1.0.1.bin + instruções
 tools/       mkimage_twibi.py (checksum/imagem) e tftp_put.py (disaster mode)
 images/      foto da placa
 ```

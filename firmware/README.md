@@ -4,7 +4,7 @@
 
 | File | Size | SHA-256 |
 |---|---|---|
-| `twibify-v1.0.bin` | 6,251,604 B | `866b3c9bb83f849704cde0800debabcbd096f1062f790e2f402c3c0bbcf02a2f` |
+| `twibify-v1.0.1.bin` | 6,251,604 B | `8235b6fb08d5db4ae69edfd9d5b3b04b4d3833751808e55084d233caf8e48b95` |
 
 Format: **uImage (64-byte header) + kernel (stock 1.1.11) + squashfs rootfs + trailer**,
 built by `tools/mkimage_twibi.py` with the rootfs checksum recomputed.
@@ -14,7 +14,7 @@ built by `tools/mkimage_twibi.py` with the rootfs checksum recomputed.
 The bootloader takes the image **without the 64-byte header**:
 
 ```sh
-python3 -c "d=open('twibify-v1.0.bin','rb').read(); open('payload.bin','wb').write(d[0x40:])"
+python3 -c "d=open('twibify-v1.0.1.bin','rb').read(); open('payload.bin','wb').write(d[0x40:])"
 
 # device in disaster mode, PC in 192.168.1.0/24:
 python3 ../tools/tftp_put.py 192.168.1.6 payload.bin --name payload.bin

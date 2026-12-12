@@ -28,7 +28,7 @@ para rollback.
 4. Remova os 64 bytes do cabeçalho e envie:
 
 ```sh
-python3 -c "d=open('twibify-v1.0.bin','rb').read(); open('payload.bin','wb').write(d[0x40:])"
+python3 -c "d=open('twibify-v1.0.1.bin','rb').read(); open('payload.bin','wb').write(d[0x40:])"
 python3 tools/tftp_put.py 192.168.1.6 payload.bin --name payload.bin
 ```
 
